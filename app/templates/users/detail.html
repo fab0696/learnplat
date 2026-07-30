@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ user.given_name }} {{ user.family_name }} - LearnPlat{% endblock %}
+{% block content %}
+<div class="justify-between mb-2">
+  <h1>{{ user.given_name }} {{ user.family_name }}</h1>
+  <div class="flex">
+    <a href="/app/users/{{ user.id }}/edit" class="btn btn-primary">Editar</a>
+    <form action="/app/users/{{ user.id }}/delete" method="post" onsubmit="return confirm('¿Eliminar este usuario?')">
+      <button class="btn btn-danger">Eliminar</button>
+    </form>
+  </div>
+</div>
+<div class="card" style="max-width:500px">
+  <p><strong>Email:</strong> {{ user.email }}</p>
+  <p><strong>Teléfono:</strong> {{ user.phone_number or '—' }}</p>
+  <p class="meta"><strong>Creado:</strong> {{ user.created_at.strftime('%d/%m/%Y %H:%M') }}</p>
+  <p class="meta"><strong>Actualizado:</strong> {{ user.updated_at.strftime('%d/%m/%Y %H:%M') }}</p>
+</div>
+
+<h2 class="mb-1">Módulos de {{ user.given_name }}</h2>
+<table>
+  <thead><tr><th>Título</th><th>Contenido</th><th>Creado</th></tr></thead>
+  <tbody>
+    {% for p in user.posts %}
+    <tr>
+      <td><a href="/app/posts/{{ p.id }}">{{ p.title }}</a></td>
+      <td>{{ p.content[:80] }}{% if p.content|length > 80 %}...{% endif %}</td>
+      <td class="meta">{{ p.created_at.strftime('%d/%m/%Y') }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3" style="text-align:center;padding:1rem;color:#6b7280">Este usuario no ha creado módulos.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2 class="mb-1 mt-2">Comentarios de {{ user.given_name }}</h2>
+<table>
+  <thead><tr><th>Comentario</th><th>Módulo</th><th>Creado</th></tr></thead>
+  <tbody>
+    {% for c in user.comments %}
+    <tr>
+      <td>{{ c.content[:80] }}{% if c.content|length > 80 %}...{% endif %}</td>
+      <td><a href="/app/posts/{{ c.post.id }}">{{ c.post.title }}</a></td>
+      <td class="meta">{{ c.created_at.strftime('%d/%m/%Y') }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3" style="text-align:center;padding:1rem;color:#6b7280">Este usuario no ha comentado.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

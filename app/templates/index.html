@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}LearnPlat - Inicio{% endblock %}
+{% block content %}
+  <h1 style="margin-bottom:.5rem">Plataforma de Capacitación y Desarrollo</h1>
+  <p style="color:#6b7280;margin-bottom:2rem">Acompaña programas de formación y multiplica el conocimiento dentro de la empresa.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem">
+    <div class="card">
+      <h2>👥 Usuarios</h2>
+      <p>Participantes, líderes y facilitadores de las sesiones de capacitación.</p>
+      <p class="mt-2"><strong>Total:</strong> {{ user_count }}</p>
+      <a href="/app/users" class="btn btn-primary mt-1">Ver usuarios</a>
+      <a href="/app/users/new" class="btn btn-primary mt-1">Crear usuario</a>
+    </div>
+    <div class="card">
+      <h2>📚 Módulos</h2>
+      <p>Recursos de aprendizaje, guías y materiales de apoyo técnico.</p>
+      <p class="mt-2"><strong>Total:</strong> {{ post_count }}</p>
+      <a href="/app/posts" class="btn btn-primary mt-1">Ver módulos</a>
+      <a href="/app/posts/new" class="btn btn-primary mt-1">Crear módulo</a>
+    </div>
+    <div class="card">
+      <h2>💬 Comentarios</h2>
+      <p>Dudas, debates y resolución de problemas técnicos compartidos.</p>
+      <p class="mt-2"><strong>Total:</strong> {{ comment_count }}</p>
+      <a href="/app/comments" class="btn btn-primary mt-1">Ver comentarios</a>
+    </div>
+  </div>
+{% endblock %}

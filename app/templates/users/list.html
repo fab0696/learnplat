@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Usuarios - LearnPlat{% endblock %}
+{% block content %}
+<div class="justify-between mb-2">
+  <h1>Usuarios</h1>
+  <a href="/app/users/new" class="btn btn-primary">+ Nuevo usuario</a>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Nombre</th><th>Email</th><th>Teléfono</th><th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.id }}</td>
+      <td><a href="/app/users/{{ u.id }}">{{ u.given_name }} {{ u.family_name }}</a></td>
+      <td>{{ u.email }}</td>
+      <td>{{ u.phone_number or '—' }}</td>
+      <td class="flex">
+        <a href="/app/users/{{ u.id }}/edit" class="btn btn-primary btn-sm">Editar</a>
+        <form action="/app/users/{{ u.id }}/delete" method="post" onsubmit="return confirm('¿Eliminar este usuario?')">
+          <button class="btn btn-danger btn-sm">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" style="text-align:center;padding:2rem;color:#6b7280">No hay usuarios registrados.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

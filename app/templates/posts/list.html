@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Módulos - LearnPlat{% endblock %}
+{% block content %}
+<div class="justify-between mb-2">
+  <h1>Módulos de Aprendizaje</h1>
+  <a href="/app/posts/new" class="btn btn-primary">+ Nuevo módulo</a>
+</div>
+<table>
+  <thead>
+    <tr><th>Título</th><th>Contenido</th><th>Autor</th><th>Creado</th><th>Comentarios</th><th>Acciones</th></tr>
+  </thead>
+  <tbody>
+    {% for p in posts %}
+    <tr>
+      <td><a href="/app/posts/{{ p.id }}">{{ p.title }}</a></td>
+      <td>{{ p.content[:60] }}{% if p.content|length > 60 %}...{% endif %}</td>
+      <td>{{ p.user.given_name }} {{ p.user.family_name }}</td>
+      <td class="meta">{{ p.created_at.strftime('%d/%m/%Y') }}</td>
+      <td><span class="badge">{{ p.comments|length }}</span></td>
+      <td class="flex">
+        <a href="/app/posts/{{ p.id }}/edit" class="btn btn-primary btn-sm">Editar</a>
+        <form action="/app/posts/{{ p.id }}/delete" method="post" onsubmit="return confirm('¿Eliminar este módulo?')">
+          <button class="btn btn-danger btn-sm">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" style="text-align:center;padding:2rem;color:#6b7280">No hay módulos disponibles.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

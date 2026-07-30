@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} - LearnPlat{% endblock %}
+{% block content %}
+<div class="justify-between mb-2">
+  <h1>{{ post.title }}</h1>
+  <div class="flex">
+    <a href="/app/posts/{{ post.id }}/edit" class="btn btn-primary">Editar</a>
+    <form action="/app/posts/{{ post.id }}/delete" method="post" onsubmit="return confirm('¿Eliminar este módulo?')">
+      <button class="btn btn-danger">Eliminar</button>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <p style="white-space:pre-wrap">{{ post.content }}</p>
+  <hr style="margin:1rem 0;border:none;border-top:1px solid #e5e7eb">
+  <div class="flex justify-between">
+    <span><strong>Autor:</strong> <a href="/app/users/{{ post.user.id }}">{{ post.user.given_name }} {{ post.user.family_name }}</a></span>
+    <span class="meta">Creado: {{ post.created_at.strftime('%d/%m/%Y %H:%M') }} | Actualizado: {{ post.updated_at.strftime('%d/%m/%Y %H:%M') }}</span>
+  </div>
+</div>
+
+<h2 class="mb-1">Comentarios <span class="badge">{{ post.comments|length }}</span></h2>
+
+{% for c in post.comments %}
+<div class="card" style="padding:.8rem 1.2rem">
+  <p>{{ c.content }}</p>
+  <div class="flex justify-between mt-1">
+    <span><a href="/app/users/{{ c.user.id }}">{{ c.user.given_name }} {{ c.user.family_name }}</a></span>
+    <span class="meta">{{ c.created_at.strftime('%d/%m/%Y %H:%M') }}</span>
+  </div>
+</div>
+{% else %}
+<p style="color:#6b7280">No hay comentarios aún.</p>
+{% endfor %}
+
+<div class="card mt-2">
+  <h3>Agregar comentario</h3>
+  <form method="post" action="/app/posts/{{ post.id }}/comments">
+    <div class="form-group">
+      <label>Comentario</label>
+      <textarea name="content" required></textarea>
+    </div>
+    <div class="form-group">
+      <label>Usuario</label>
+      <select name="user_id" required>
+        {% for u in users %}
+        <option value="{{ u.id }}">{{ u.given_name }} {{ u.family_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn btn-primary">Publicar comentario</button>
+  </form>
+</div>
+{% endblock %}
